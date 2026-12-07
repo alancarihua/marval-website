@@ -1,0 +1,16 @@
+# Security headers for marvalparkingsolutions.com (Cloudflare Pages).
+# Cloudflare reads this file automatically on every deploy.
+#
+# The Content-Security-Policy lists everything the site loads:
+#   - its own files (site.js, app.js, site.css, images)
+#   - Google Fonts (fonts.googleapis.com + fonts.gstatic.com)
+#   - the contact form, which posts to formsubmit.co
+# If you add a new outside service (chat widget, analytics, maps...),
+# add its address to the matching line below or it will be blocked.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests
